@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: omegaai-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --timeout 120 stripe_integration:app
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        value: sk_test_51SUAPBEOi6oe95g1ZTrKhWEqUEPUJqn8KBPp1PcDrb9dgz6XTLFwOD50JWcatSzDgNmvgvWYcpDOhROze65xwLzP00W1kehY39
+      - key: STRIPE_PRICE_ID_ENTERPRISE_SETUP
+        value: price_1SeLm9EOi6oe95g1A0VUexq5
+      - key: STRIPE_PRICE_ID_ENTERPRISE_MONTHLY
+        value: price_1SeM04EOi6oe95g18fWQaVhj
+      - key: STRIPE_PRICE_ID_LITE_SETUP
+        value: price_1SeM7FEOi6oe95g1tGpOtLAp
+      - key: STRIPE_PRICE_ID_LITE_MONTHLY
+        value: price_1SeM7hEOi6oe95g1i5RjPcZk
+      - key: DOMAIN
+        value: https://sites.super.myninja.ai/ca1081d9-1ca1-41d4-8387-663124e49f72/e648c0e3
+      - key: PYTHON_VERSION
+        value: 3.11.0
